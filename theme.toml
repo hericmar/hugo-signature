@@ -1,5 +1,14 @@
 name = "Signature"
+description = "Minimal Hugo theme for a personal site with a short bio and a list of posts."
 license = "MPL-2.0"
+licenselink = "https://www.mozilla.org/en-US/MPL/2.0/"
+
+homepage = "https://github.com/hericmar/hugo-signature"
+
+demosite = "https://hericmar.github.io/hugo-signature/"
+
+tags = ["minimal", "personal", "light", "portfolio"]
+features = []
 
 [author]
 name = "Martin Herich"
