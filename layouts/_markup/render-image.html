@@ -12,3 +12,4 @@
   {{- $src = path.Join $prefix $src -}}
 {{- end -}}
 <img src="{{ $src }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- /* chomp the trailing newline, or it renders as a space after the image */ -}}

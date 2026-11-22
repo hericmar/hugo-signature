@@ -1,6 +1,6 @@
 # Signature
 
-A minimal Hugo theme: a heading, a few sections, and a writing list.
+A minimal Hugo theme: a heading, a few sections, and a list of posts.
 
 ![](images/screenshot.png)
 
@@ -24,8 +24,11 @@ params:
   description: "One or two lines about you."
   projects:
     - title: Example App
-      description: Manages your examples.
+      description: manages your examples  # shown after the name, starting lowercase
       url: "https://example.com"
+      years: "2025 – now"  # optional, shown on the Projects page
+  maxProjects: 8  # projects on the home page when there is a Projects page (default 8)
+  maxPosts: 8     # posts on the home page (default 8)
   elsewhere:
     - title: "github.com/you"
       url: "https://github.com/you"
@@ -33,10 +36,34 @@ params:
       url: "mailto:you@example.com"
 ```
 
-## Writing
+The header nav is the `main` menu:
 
-Drop Markdown files in `content/writing/`. They appear in the home-page list
-and each renders as its own post page.
+```yaml
+menus:
+  main:
+    - { name: "Posts", pageRef: "/posts", weight: 10 }
+    - { name: "Projects", pageRef: "/projects", weight: 20 }
+    - { name: "About", pageRef: "/about", weight: 30 }
+```
+
+Code blocks are one colour. Hugo colours them with inline styles unless the
+site config says otherwise:
+
+```yaml
+markup:
+  highlight:
+    noClasses: false  # for syntax colours, add assets/syntax.css (hugo gen chromastyles)
+```
+
+`content/about.md` is a plain page. For a Projects page, create
+`content/projects.md` containing `{{</* projects */>}}`; the home page then
+shows the first `maxProjects` and links to it.
+
+## Posts
+
+Drop Markdown files in `content/posts/`. They appear in the home-page list,
+in the `/posts/` archive (its title and intro come from `content/posts/_index.md`) and each
+renders as its own post page.
 
 ```markdown
 ---
@@ -45,6 +72,17 @@ date: 2026-03-14
 ---
 
 Body text, headings, lists, and code blocks all supported.
+```
+
+A photo post is a normal post. Make it a folder, `content/posts/<name>/index.md`,
+with the photos next to it, and refer to them by file name. A single photo is a
+plain `figure`; photos side by side go in a gallery (two per row on phones):
+
+```markdown
+{{</* gallery */>}}
+{{</* figure src="letna.jpg" caption="Letná" */>}}
+{{</* figure src="vinohrady.jpg" caption="Vinohrady" */>}}
+{{</* /gallery */>}}
 ```
 
 Preview locally with `hugo server` (add `-D` to include drafts).
@@ -56,7 +94,7 @@ Preview locally with `hugo server` (add `-D` to include drafts).
 - [ ] **RSS autodiscovery** — link the `index.xml` Hugo already generates
 - [ ] **`lang` from config** — currently hardcoded `en`
 - [ ] **i18n** — UI strings into `i18n/`, localised dates, `hreflang`
-- [ ] **Accessibility** — skip link, visible focus states, a11y pass
-- [ ] **`section.html`** — `/writing/` index (currently 404s)
+- [ ] **Accessibility** — a11y pass (skip link and focus states are done)
+- [x] **`section.html`** — `/posts/` index
 - [ ] **Post extras** — table of contents, pagination
 - [ ] **Dark mode** — a second `:root` under `prefers-color-scheme`

@@ -1,42 +1,48 @@
 {{ define "main" }}
-<main>
-    <header class="heading">
-        <h1>{{ .Title }}</h1>
-        <p class="heading-role">{{ .Site.Params.subtitle }}</p>
-        <p class="heading-description">{{ .Site.Params.description }}</p>
-    </header>
-    {{ if .Site.Params.projects }}
-    <section class="section-content">
-        <h2 class="section-heading text-subtle">Projects</h2>
-        <ul class="projects-list">
-        {{ range .Site.Params.projects }}
+<main id="content">
+    <h1>{{ site.Params.subtitle | default site.Title }}</h1>
+    {{ with site.Params.description }}<p class="intro">{{ . }}</p>{{ end }}
+
+    {{ with site.Params.projects }}
+    {{- $all := site.GetPage "/projects" }}
+    {{- $projects := . }}
+    {{- if $all }}{{ $projects = first (site.Params.maxProjects | default 8) . }}{{ end }}
+    <section>
+        <h2>Projects</h2>
+        <ul class="list projects">
+        {{ range $projects }}
             <li>
-                <a class="text-emphasized" href="{{ .url }}">{{ .title }}</a>
-                <p class="project-description">{{ .description }}</p>
+                <a href="{{ .url }}">{{ .title }}</a>
+                {{ with .description }}<span class="desc">{{ . }}</span>{{ end }}
             </li>
         {{ end }}
         </ul>
+        {{ if lt (len $projects) (len .) }}<p><a href="{{ $all.RelPermalink }}">More projects ›</a></p>{{ end }}
     </section>
     {{ end }}
-    {{ with (where site.RegularPages "Section" "writing").ByDate.Reverse }}
-    <section class="section-content">
-        <h2 class="section-heading text-subtle">Writing</h2>
-        {{ range . }}
-            <article class="writing-item">
-                <h3 class="writing-title text-emphasized"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-                <span class="writing-date text-subtle">{{ .Date.Format "January, 2006" }}</span>
-            </article>
-        {{ end }}
-    </section>
-    {{ end }}
-    {{ if .Site.Params.elsewhere }}
-    <section class="section-content">
-        <h2 class="section-heading text-subtle">Elsewhere</h2>
-        <ul class="elsewhere-list">
-        {{ range .Site.Params.elsewhere }}
-            <li><a href="{{ .url }}">{{ .title }}</a></li>
+
+    {{ with (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+    {{- $posts := first (site.Params.maxPosts | default 8) . }}
+    <section>
+        <h2>Posts</h2>
+        <ul class="list">
+        {{ range $posts }}
+            <li class="row">
+                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>
+            </li>
         {{ end }}
         </ul>
+        {{ if lt (len $posts) (len .) }}{{ with site.GetPage "/posts" }}<p><a href="{{ .RelPermalink }}">More posts ›</a></p>{{ end }}{{ end }}
+    </section>
+    {{ end }}
+
+    {{ with site.Params.elsewhere }}
+    <section>
+        <h2>Elsewhere</h2>
+        <p class="links">
+            {{- range . }}<a href="{{ .url }}">{{ .title }}</a>{{ end -}}
+        </p>
     </section>
     {{ end }}
 </main>

@@ -2,14 +2,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{ if not .IsHome }}{{ .Title }} – {{ end }}{{ site.Title }}</title>
 
-{{ partial "fonts.html" . }}
-
 <style>
     {{- $stylesheet := resources.Get "style.css" | minify -}}
     {{- $stylesheet.Content | safeCSS }}
-    {{- /* Syntax colours load after the base sheet so `.chroma` can clear the
-           code block background that `.post-body pre` sets. */ -}}
+    {{- /* Code is one colour, as in the design. A site can add syntax colours
+           with its own assets/syntax.css (hugo gen chromastyles). */ -}}
     {{- with resources.Get "syntax.css" -}}
         {{- (. | minify).Content | safeCSS }}
     {{- end }}
 </style>
+
+{{ partial "fonts.html" . }}

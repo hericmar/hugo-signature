@@ -2,9 +2,9 @@ baseURL: "https://example.com/"
 title: "John Doe"
 theme: "signature"
 
-# Emit CSS classes instead of inline styles so the theme's assets/syntax.css
-# controls code colours. Must live in the site config — Hugo does not merge
-# `markup` from a theme's own config.
+# Emit CSS classes instead of inline styles, so code stays one colour as in
+# the design (add assets/syntax.css for colours). Must live in the site
+# config — Hugo does not merge `markup` from a theme's own config.
 markup:
   highlight:
     noClasses: false
@@ -12,20 +12,42 @@ markup:
     lineNos: false
     guessSyntax: false
 
+menus:
+  main:
+    - name: "Posts"
+      pageRef: "/posts"
+      weight: 10
+    - name: "Projects"
+      pageRef: "/projects"
+      weight: 20
+    - name: "About"
+      pageRef: "/about"
+      weight: 30
+
 params:
   subtitle: "Software Engineer"
   description: "I build backend systems and write about them. Based in Berlin, working mostly on infrastructure."
 
   projects:
     - title: "Waypoint"
-      description: "Self-hosted deploy pipeline for small teams."
+      description: "self-hosted deploy pipeline for small teams"
       url: "https://example.com/waypoint"
+      years: "2025 – now"
     - title: "ledger.diff"
-      description: "A CLI for reviewing schema migrations before they run."
+      description: "review schema migrations before they run"
       url: "https://example.com/ledger-diff"
+      years: "2024 – now"
     - title: "shelf"
-      description: "Local-first note tool with plain-text sync."
+      description: "local-first notes with plain-text sync"
       url: "https://example.com/shelf"
+      years: "2023"
+    - title: "tram-times"
+      description: "live Prague tram departures in the terminal"
+      url: "https://example.com/tram-times"
+      years: "2022"
+
+  maxProjects: 8  # on the home page
+  maxPosts: 8
 
   elsewhere:
     - title: "github.com/github"

@@ -23,7 +23,7 @@ The page title above is the only `h1`. Body content starts at level two.
 
 Running copy can be **bold**, *italic*, ***bold and italic***, or
 ~~struck through~~. Inline `code` sits in the monospace face, and a
-[link to another post](/writing/moving-off-kubernetes/) points inside the site
+[link to another post](/posts/moving-off-kubernetes/) points inside the site
 while [an external link](https://gohugo.io/) leaves it. Bare URLs autolink too:
 https://gohugo.io/documentation/.
 

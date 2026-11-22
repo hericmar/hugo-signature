@@ -12,3 +12,4 @@
   {{- $href = printf "%s%s" (path.Join $prefix $href) $slash -}}
 {{- end -}}
 <a href="{{ $href }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
+{{- /* chomp the trailing newline, or it renders as a space after the link */ -}}
