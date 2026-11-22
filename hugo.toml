@@ -1,7 +1,5 @@
 # Theme configuration (merged into the site config).
-min_version = "0.141"
-
-disableKinds = ["taxonomy", "term"]
+min_version = "0.146"
 
 # Register woff2 so resources.GetRemote can resolve the media type of the
 # self-hosted webfonts fetched in layouts/_partials/fonts.html.
