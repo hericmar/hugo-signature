@@ -99,6 +99,13 @@ The rule below separates sections without a heading.
 
 ---
 
+## Sidenotes
+
+Some remarks belong next to the text rather than at the bottom of the page.{{< sidenote >}}A sidenote sits in the margin, level with the line that refers to it. On narrow screens it drops below that line.{{< /sidenote >}}
+They suit short asides, sources and definitions that a reader wants while
+reading, not after.{{< sidenote >}}Keep them under about forty words, or they turn into a second article.{{< /sidenote >}}
+Footnotes remain for longer material.
+
 ## Footnotes
 
 Claims that need a source can carry one[^1], and footnotes may be referenced

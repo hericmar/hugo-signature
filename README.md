@@ -85,6 +85,14 @@ plain `figure`; photos side by side go in a gallery (two per row on phones):
 {{</* /gallery */>}}
 ```
 
+A short aside can go in the margin as a sidenote, level with the line that refers
+to it (under that line on narrower screens). Sidenotes are lettered a, b… so they
+don't mix with footnote numbers:
+
+```markdown
+Some remark.{{</* sidenote */>}}A short aside, *Markdown* works here.{{</* /sidenote */>}} More text.
+```
+
 Preview locally with `hugo server` (add `-D` to include drafts).
 
 ## Roadmap

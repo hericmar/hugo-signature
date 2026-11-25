@@ -1,0 +1,5 @@
+{{- /* A short note in the margin, level with the line that refers to it (under that line on
+       narrower screens). The letters a, b… come from a CSS counter in style.css:
+       A remark.{{< sidenote >}}A short aside, *Markdown* works here.{{< /sidenote >}} More text. */ -}}
+<sup class="sidenote-ref"></sup><span class="sidenote" role="note">{{ .Inner | .Page.RenderString }}</span>
+{{- /* chomp the trailing newline, or it renders as a space after the note */ -}}

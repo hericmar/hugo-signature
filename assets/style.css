@@ -166,6 +166,44 @@ hr {
     margin-bottom: 0;
 }
 
+/* Sidenotes (sidenote.html), lettered a, b… so they don't mix with footnote numbers */
+main {
+    counter-reset: sidenote;
+}
+
+.sidenote-ref {
+    counter-increment: sidenote;
+    font-weight: 600;
+}
+
+.sidenote-ref::after, .sidenote::before {
+    content: counter(sidenote, lower-alpha);
+}
+
+.sidenote {
+    display: block;
+    margin: 8px 0 14px;
+    color: var(--muted-foreground);
+    font-size: 15px;
+    line-height: 24px;
+}
+
+.sidenote::before {
+    margin-right: 6px;
+    color: var(--foreground);
+    font-weight: 600;
+}
+
+/* In the margin, 32px right of the column: text ends at 38em (646px), and 646 + 326 = 720 + 32 + 220 */
+@media (min-width: 1280px) {
+    .sidenote {
+        float: right;
+        clear: right;
+        width: 220px;
+        margin: 2px -326px 0 0;
+    }
+}
+
 code, pre {
     font-family: "Geist Mono", ui-monospace, monospace;
     background: var(--muted);
