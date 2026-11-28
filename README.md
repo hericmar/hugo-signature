@@ -19,6 +19,7 @@ The home page is driven entirely by site params:
 
 ```yaml
 title: "Your Name"  # the display name
+locale: "en"        # the page language, for <html lang> and link previews
 params:
   subtitle: "Software Engineer"
   description: "One or two lines about you."
@@ -99,14 +100,21 @@ from every page, so feed readers find it from the site address, and ends Elsewhe
 the home page with an RSS link, so that section shows even with no other links.
 Set `rss: false` to leave both links out.
 
+Every page gets a description, a canonical URL and link previews (Hugo's own
+Open Graph, Twitter card and schema.org partials). The description comes from the
+page's `description` front matter, else its summary; the home page uses
+`params.description`. For a preview image, set `images` in front matter or in site
+params. The theme's favicon is a plain black square; put your own
+`static/favicon.svg` in the site to replace it.
+
 Preview locally with `hugo server` (add `-D` to include drafts).
 
 ## Roadmap
 
-- [ ] **SEO meta** — description, Open Graph / Twitter cards, canonical URL
-- [ ] **Structured data** — JSON-LD `Person` (home) and `BlogPosting` (posts)
+- [x] **SEO meta** — description, Open Graph / Twitter cards, canonical URL, favicon
+- [ ] **Structured data** — JSON-LD `Person` (home) and `BlogPosting` (posts); schema.org meta tags are in
 - [x] **RSS autodiscovery** — the posts feed is linked from every page
-- [ ] **`lang` from config** — currently hardcoded `en`
+- [x] **`lang` from config** — `locale` in the site config
 - [ ] **i18n** — UI strings into `i18n/`, localised dates, `hreflang`
 - [ ] **Accessibility** — a11y pass (skip link and focus states are done)
 - [x] **`section.html`** — `/posts/` index

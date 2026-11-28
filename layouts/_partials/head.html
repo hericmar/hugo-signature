@@ -1,9 +1,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{ if not .IsHome }}{{ .Title }} – {{ end }}{{ site.Title }}</title>
+{{- /* The same text as Hugo's og:description: front matter description, else the summary, else the site's */}}
+{{ with or .Description .Summary site.Params.description }}<meta name="description" content="{{ . | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace }}">{{ end }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- if eq .Kind "404" }}
+<meta name="robots" content="noindex">
+{{- end }}
+{{- /* A site replaces the theme's icon with its own static/favicon.svg */}}
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
 {{- /* The posts feed, so feed readers find it from any page (off with params.rss: false);
        the home feed would also list About and Projects */}}
 {{ if ne site.Params.rss false }}{{ with site.GetPage "/posts" }}{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">{{ end }}{{ end }}{{ end }}
+
+{{- /* Hugo's own: Open Graph and Twitter cards for link previews, schema.org meta tags */}}
+{{ partial "opengraph.html" . }}
+{{ partial "twitter_cards.html" . }}
+{{ partial "schema.html" . }}
 
 <style>
     {{- $stylesheet := resources.Get "style.css" | minify -}}

@@ -1,5 +1,6 @@
 baseURL: "https://example.com/"
 title: "John Doe"
+locale: "en"  # <html lang> and og:locale
 theme: "signature"
 
 # Emit CSS classes instead of inline styles, so code stays one colour as in
