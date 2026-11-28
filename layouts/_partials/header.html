@@ -6,7 +6,7 @@
         {{- /* "page" on the entry's own page, "true" inside its section (a post under Posts).
                An entry whose identifier is in the translations (posts, projects, about) uses
                that text; any other shows its name. */}}
-        <a href="{{ .URL }}"
+        <a href="{{ .URL }}"{{ if partial "external.html" .URL }} target="_blank"{{ end }}
             {{- if $.IsMenuCurrent "main" . }} aria-current="page"
             {{- else if $.HasMenuCurrent "main" . }} aria-current="true"{{ end }}>{{ or (and .Identifier (T .Identifier)) .Name }}</a>
         {{- end }}

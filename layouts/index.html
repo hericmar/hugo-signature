@@ -43,7 +43,7 @@
     <section>
         <h2>{{ T "elsewhere" }}</h2>
         <p class="links">
-            {{- range site.Params.elsewhere }}<a href="{{ .url }}">{{ .title }}</a>{{ end -}}
+            {{- range site.Params.elsewhere }}<a href="{{ .url }}"{{ if partial "external.html" .url }} target="_blank"{{ end }}>{{ .title }}</a>{{ end -}}
             {{- with $feed }}<a href="{{ .RelPermalink }}">RSS</a>{{ end -}}
         </p>
     </section>

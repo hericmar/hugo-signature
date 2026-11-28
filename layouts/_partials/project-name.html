@@ -1,10 +1,11 @@
 {{- /*
   A project's name, on the home and Projects pages. An absolute url
-  (https://…) opens in a new tab; a relative one names the project's page,
-  content/projects/<url>.md. Without a url the name is plain text.
+  (https://…) links as written, another site's in a new tab; a relative one
+  names the project's page, content/projects/<url>.md. Without a url the name
+  is plain text.
 */ -}}
 {{- with .url }}
-  {{- if (urls.Parse .).IsAbs }}<a href="{{ . }}" target="_blank">{{ $.title }}</a>
+  {{- if (urls.Parse .).IsAbs }}<a href="{{ . }}"{{ if partial "external.html" . }} target="_blank"{{ end }}>{{ $.title }}</a>
   {{- else }}
     {{- with site.GetPage (path.Join "/projects" .) }}<a href="{{ .RelPermalink }}">{{ $.title }}</a>
     {{- else }}{{ errorf "project %q: url %q is relative, but there is no page content/projects/%s.md" $.title $.url $.url }}

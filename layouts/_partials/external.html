@@ -1,0 +1,6 @@
+{{- /*
+  Whether a url leads to another site, to open it in a new tab: it names a host,
+  and not this site's. Relative links, #fragments and mailto: name none.
+*/ -}}
+{{- $host := (urls.Parse .).Host }}
+{{- return and $host (ne $host (urls.Parse site.BaseURL).Host) }}

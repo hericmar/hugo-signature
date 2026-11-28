@@ -64,11 +64,15 @@ markup:
 
 `content/about.md` is a plain page.
 
+Links to other sites open in a new tab: in posts and pages, the header menu,
+projects and Elsewhere. A link to your own site (a relative one, or one with the
+`baseURL`'s host) and `mailto:` stay in the same tab.
+
 ## Projects
 
 A project's `url` decides where its name leads:
 
-- an absolute URL (`https://…`) opens in a new tab;
+- an absolute URL (`https://…`) links as written;
 - a relative one is the name of the project's own page: `url: "shelf"` links to
   `content/projects/shelf.md`, which shows its title, `description` and text (the
   build fails if the page is missing);

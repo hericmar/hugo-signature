@@ -10,7 +10,7 @@ This site is where I write things down so I don't have to learn them twice.
 
 ## Now
 
-Working on [Waypoint](https://example.com/waypoint) and reading about
+Working on [Waypoint](https://example.org/waypoint) and reading about
 local-first software.
 
 ## Contact

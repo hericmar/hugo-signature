@@ -35,11 +35,11 @@ params:
   projects:
     - title: "Waypoint"
       description: "self-hosted deploy pipeline for small teams"
-      url: "https://example.com/waypoint"  # absolute: opens in a new tab
+      url: "https://example.org/waypoint"  # another site: opens in a new tab
       years: "2025 – now"
     - title: "ledger.diff"
       description: "review schema migrations before they run"
-      url: "https://example.com/ledger-diff"
+      url: "https://example.org/ledger-diff"
       years: "2024 – now"
     - title: "shelf"
       description: "local-first notes with plain-text sync"
