@@ -12,5 +12,5 @@
   {{- $slash := cond (strings.HasSuffix $href "/") "/" "" -}}
   {{- $href = printf "%s%s" (path.Join $prefix $href) $slash -}}
 {{- end -}}
-<a href="{{ $href }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if partial "external.html" $href }} target="_blank"{{ end }}>{{ .Text }}</a>
+<a href="{{ $href }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if partial "external.html" $href }} target="_blank" aria-describedby="new-tab"{{ end }}>{{ .Text }}</a>
 {{- /* chomp the trailing newline, or it renders as a space after the link */ -}}

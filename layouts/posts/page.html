@@ -5,14 +5,14 @@
             <h1>{{ .Title }}</h1>
             {{ with .Date }}<p><time datetime="{{ .Format "2006-01-02" }}">{{ time.Format (T "dateFull") . }}</time></p>{{ end }}
         </hgroup>
-        {{ .Content }}
+        {{ partial "content.html" . }}
     </article>
 
     {{- /* Hugo's PrevInSection is the older post, NextInSection the newer one */}}
     {{ if or .PrevInSection .NextInSection }}
     <nav class="post-nav" aria-label="{{ T "posts" }}">
-        {{ with .PrevInSection }}<a href="{{ .RelPermalink }}" rel="prev"><small>{{ T "previous" }}</small><span>{{ .Title }}</span></a>{{ end }}
-        {{ with .NextInSection }}<a href="{{ .RelPermalink }}" rel="next"><small>{{ T "next" }}</small><span>{{ .Title }}</span></a>{{ end }}
+        {{ with .PrevInSection }}<a href="{{ .RelPermalink }}" rel="prev"><small><span aria-hidden="true">‹</span> {{ T "previous" }}</small><span>{{ .Title }}</span></a>{{ end }}
+        {{ with .NextInSection }}<a href="{{ .RelPermalink }}" rel="next"><small>{{ T "next" }} <span aria-hidden="true">›</span></small><span>{{ .Title }}</span></a>{{ end }}
     </nav>
     {{ end }}
 </main>

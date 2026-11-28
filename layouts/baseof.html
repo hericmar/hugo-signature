@@ -8,5 +8,7 @@
         {{ partial "header.html" . }}
         {{- block "main" . }}{{- end -}}
         {{ partial "footer.html" . }}
+        {{- /* Read out after every link that opens a new tab (aria-describedby="new-tab") */}}
+        <span id="new-tab" hidden>{{ T "newTab" }}</span>
     </body>
 </html>

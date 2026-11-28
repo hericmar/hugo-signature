@@ -3,6 +3,6 @@
 <main id="content">
     <h1>{{ .Title }}</h1>
     {{ with .Description }}<p class="intro">{{ . }}</p>{{ end }}
-    {{ .Content }}
+    {{ partial "content.html" . }}
 </main>
 {{ end }}

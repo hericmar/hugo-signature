@@ -17,7 +17,7 @@
             </li>
         {{ end }}
         </ul>
-        {{ if lt (len $projects) (len .) }}<p><a href="{{ $all.RelPermalink }}">{{ T "moreProjects" }}</a></p>{{ end }}
+        {{ if lt (len $projects) (len .) }}<p><a href="{{ $all.RelPermalink }}">{{ T "moreProjects" }} <span aria-hidden="true">›</span></a></p>{{ end }}
     </section>
     {{ end }}
 
@@ -33,7 +33,7 @@
             </li>
         {{ end }}
         </ul>
-        {{ if lt (len $posts) (len .) }}{{ with site.GetPage "/posts" }}<p><a href="{{ .RelPermalink }}">{{ T "morePosts" }}</a></p>{{ end }}{{ end }}
+        {{ if lt (len $posts) (len .) }}{{ with site.GetPage "/posts" }}<p><a href="{{ .RelPermalink }}">{{ T "morePosts" }} <span aria-hidden="true">›</span></a></p>{{ end }}{{ end }}
     </section>
     {{ end }}
 
@@ -43,7 +43,7 @@
     <section>
         <h2>{{ T "elsewhere" }}</h2>
         <p class="links">
-            {{- range site.Params.elsewhere }}<a href="{{ .url }}"{{ if partial "external.html" .url }} target="_blank"{{ end }}>{{ .title }}</a>{{ end -}}
+            {{- range site.Params.elsewhere }}<a href="{{ .url }}"{{ if partial "external.html" .url }} target="_blank" aria-describedby="new-tab"{{ end }}>{{ .title }}</a>{{ end -}}
             {{- with $feed }}<a href="{{ .RelPermalink }}">RSS</a>{{ end -}}
         </p>
     </section>

@@ -156,8 +156,6 @@ Preview locally with `hugo server` (add `-D` to include drafts).
 - [x] **RSS autodiscovery** — the posts feed is linked from every page
 - [x] **`lang` from config** — `defaultContentLanguage` in the site config
 - [x] **i18n** — English and Czech text and dates, one language per site
-- [ ] **Multilingual sites** — several languages in one site, a switcher, `hreflang`
-- [ ] **Accessibility** — a11y pass (skip link and focus states are done)
+- [x] **Accessibility** — skip link, focus states, long URLs wrap, new-tab links and footnote back-links named for screen readers (not yet tried with a real screen reader)
 - [x] **`section.html`** — `/posts/` index
-- [ ] **Post extras** — table of contents, pagination
 - [ ] **Dark mode** — a second `:root` under `prefers-color-scheme`

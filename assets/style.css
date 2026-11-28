@@ -25,6 +25,7 @@ body {
     min-height: calc(100vh - 56px); /* with the bottom padding, one full window */
     margin: 0 auto;
     padding: 0 24px 56px;
+    overflow-wrap: break-word; /* a long URL wraps instead of widening the page */
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -423,7 +424,7 @@ hgroup > * {
     text-decoration: none;
 }
 
-.post-nav a:hover span {
+.post-nav a:hover > span {
     text-decoration-line: underline;
 }
 
@@ -432,7 +433,7 @@ hgroup > * {
     line-height: 24px;
 }
 
-.post-nav span {
+.post-nav a > span {
     text-wrap: balance;
 }
 

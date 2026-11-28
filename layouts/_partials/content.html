@@ -1,0 +1,3 @@
+{{- /* The page's text. Goldmark's footnote back-links read as "↩"; name them. */ -}}
+{{- $named := printf `role="doc-backlink" aria-label="%s"` (T "backToText" | htmlEscape) }}
+{{- replace .Content `role="doc-backlink"` $named | safeHTML -}}

@@ -4,18 +4,20 @@
 # projects and posts are also the home page headings
 about: "About"
 projects: "Projects"
-moreProjects: "More projects ›"
+moreProjects: "More projects"
 posts: "Posts"
-morePosts: "More posts ›"
+morePosts: "More posts"
 elsewhere: "Elsewhere"
-previous: "‹ Previous"
-next: "Next ›"
+previous: "Previous"
+next: "Next"
 notFoundCode: "Error 404"
 notFoundTitle: "Page not found"
 notFoundText: "The page you’re looking for doesn’t exist. It may have moved, or the address may be mistyped."
 skipToContent: "Skip to content"
 mainMenu: "Main"
 builtWith: "Built with {{ .hugo }} and {{ .signature }}"
+newTab: "Opens in a new tab"  # read out after links to other sites
+backToText: "Back to text"   # the ↩ link after a footnote
 
 # Dates, as Go layouts (2 = day, 1 or Jan or January = month, 2006 = year).
 # Month names come out in the site's language.
