@@ -8,7 +8,7 @@
     {{- $projects := . }}
     {{- if $all }}{{ $projects = first (site.Params.maxProjects | default 8) . }}{{ end }}
     <section>
-        <h2>Projects</h2>
+        <h2>{{ T "projects" }}</h2>
         <ul class="list projects">
         {{ range $projects }}
             <li>
@@ -17,23 +17,23 @@
             </li>
         {{ end }}
         </ul>
-        {{ if lt (len $projects) (len .) }}<p><a href="{{ $all.RelPermalink }}">More projects ›</a></p>{{ end }}
+        {{ if lt (len $projects) (len .) }}<p><a href="{{ $all.RelPermalink }}">{{ T "moreProjects" }}</a></p>{{ end }}
     </section>
     {{ end }}
 
     {{ with (where site.RegularPages "Section" "posts").ByDate.Reverse }}
     {{- $posts := first (site.Params.maxPosts | default 8) . }}
     <section>
-        <h2>Posts</h2>
+        <h2>{{ T "posts" }}</h2>
         <ul class="list">
         {{ range $posts }}
             <li class="row">
                 <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format (T "dateMonthYear") .Date }}</time>
             </li>
         {{ end }}
         </ul>
-        {{ if lt (len $posts) (len .) }}{{ with site.GetPage "/posts" }}<p><a href="{{ .RelPermalink }}">More posts ›</a></p>{{ end }}{{ end }}
+        {{ if lt (len $posts) (len .) }}{{ with site.GetPage "/posts" }}<p><a href="{{ .RelPermalink }}">{{ T "morePosts" }}</a></p>{{ end }}{{ end }}
     </section>
     {{ end }}
 
@@ -41,7 +41,7 @@
     {{- $feed := false }}{{ if ne site.Params.rss false }}{{ with site.GetPage "/posts" }}{{ $feed = .OutputFormats.Get "rss" }}{{ end }}{{ end }}
     {{ if or site.Params.elsewhere $feed }}
     <section>
-        <h2>Elsewhere</h2>
+        <h2>{{ T "elsewhere" }}</h2>
         <p class="links">
             {{- range site.Params.elsewhere }}<a href="{{ .url }}">{{ .title }}</a>{{ end -}}
             {{- with $feed }}<a href="{{ .RelPermalink }}">RSS</a>{{ end -}}

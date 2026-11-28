@@ -1,6 +1,6 @@
 baseURL: "https://example.com/"
 title: "John Doe"
-locale: "en"  # <html lang> and og:locale
+defaultContentLanguage: "en"  # en or cs
 theme: "signature"
 
 # Emit CSS classes instead of inline styles, so code stays one colour as in
@@ -15,13 +15,16 @@ markup:
 
 menus:
   main:
-    - name: "Posts"
+    - identifier: "posts"  # the theme translates it
+      name: "Posts"
       pageRef: "/posts"
       weight: 10
-    - name: "Projects"
+    - identifier: "projects"
+      name: "Projects"
       pageRef: "/projects"
       weight: 20
-    - name: "About"
+    - identifier: "about"
+      name: "About"
       pageRef: "/about"
       weight: 30
 

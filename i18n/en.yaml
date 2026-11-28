@@ -1,0 +1,24 @@
+# The theme's own text. A site overrides any line with its own i18n/en.yaml.
+
+# Menu entries with these identifiers (menus.main in the site config);
+# projects and posts are also the home page headings
+about: "About"
+projects: "Projects"
+moreProjects: "More projects ›"
+posts: "Posts"
+morePosts: "More posts ›"
+elsewhere: "Elsewhere"
+previous: "‹ Previous"
+next: "Next ›"
+notFoundCode: "Error 404"
+notFoundTitle: "Page not found"
+notFoundText: "The page you’re looking for doesn’t exist. It may have moved, or the address may be mistyped."
+skipToContent: "Skip to content"
+mainMenu: "Main"
+builtWith: "Built with {{ .hugo }} and {{ .signature }}"
+
+# Dates, as Go layouts (2 = day, 1 or Jan or January = month, 2006 = year).
+# Month names come out in the site's language.
+dateMonthYear: "Jan 2006"  # home page list: May 2026
+dateDayMonth: "2 Jan"      # archive, under each year: 12 May
+dateFull: "2 Jan 2006"     # under a post's title: 12 May 2026

@@ -1,12 +1,14 @@
 <header class="site-header">
     <a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
     {{- with site.Menus.main }}
-    <nav aria-label="Main">
+    <nav aria-label="{{ T "mainMenu" }}">
         {{- range . }}
-        {{- /* "page" on the entry's own page, "true" inside its section (a post under Posts) */}}
+        {{- /* "page" on the entry's own page, "true" inside its section (a post under Posts).
+               An entry whose identifier is in the translations (posts, projects, about) uses
+               that text; any other shows its name. */}}
         <a href="{{ .URL }}"
             {{- if $.IsMenuCurrent "main" . }} aria-current="page"
-            {{- else if $.HasMenuCurrent "main" . }} aria-current="true"{{ end }}>{{ .Name }}</a>
+            {{- else if $.HasMenuCurrent "main" . }} aria-current="true"{{ end }}>{{ or (and .Identifier (T .Identifier)) .Name }}</a>
         {{- end }}
     </nav>
     {{- end }}

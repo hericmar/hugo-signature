@@ -1,6 +1,6 @@
 {{ define "main" }}
 <main id="content">
-    <h1>{{ .Title }}</h1>
+    <h1>{{ partial "title.html" . }}</h1>
     {{ with .Content }}<div class="intro">{{ . }}</div>{{ end }}
     {{ range .Pages.GroupByDate "2006" }}
     <section>
@@ -9,7 +9,7 @@
         {{ range .Pages }}
             <li class="row">
                 <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan" }}</time>
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format (T "dateDayMonth") .Date }}</time>
             </li>
         {{ end }}
         </ul>

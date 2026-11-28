@@ -19,7 +19,7 @@ The home page is driven entirely by site params:
 
 ```yaml
 title: "Your Name"  # the display name
-locale: "en"        # the page language, for <html lang> and link previews
+defaultContentLanguage: "en"  # en or cs, see Language below
 params:
   subtitle: "Software Engineer"
   description: "One or two lines about you."
@@ -43,10 +43,15 @@ The header nav is the `main` menu:
 ```yaml
 menus:
   main:
-    - { name: "Posts", pageRef: "/posts", weight: 10 }
-    - { name: "Projects", pageRef: "/projects", weight: 20 }
-    - { name: "About", pageRef: "/about", weight: 30 }
+    - { identifier: "posts", name: "Posts", pageRef: "/posts", weight: 10 }
+    - { identifier: "projects", name: "Projects", pageRef: "/projects", weight: 20 }
+    - { identifier: "about", name: "About", pageRef: "/about", weight: 30 }
 ```
+
+The identifiers `posts`, `projects` and `about` show the theme's text in the site
+language (see Language below), and the pages they link to take the same title, so
+the header and the page agree. Any other entry shows its `name`, and its page keeps
+its own title.
 
 Code blocks are one colour. Hugo colours them with inline styles unless the
 site config says otherwise:
@@ -60,6 +65,17 @@ markup:
 `content/about.md` is a plain page. For a Projects page, create
 `content/projects.md` containing `{{</* projects */>}}`; the home page then
 shows the first `maxProjects` and links to it.
+
+## Language
+
+The theme's own text comes in English and Czech. Pick one with
+`defaultContentLanguage` (`en` if not set); it also sets `<html lang>`, link
+previews and the month names in dates. A built site has one language, with no
+switcher. For a region code in `<html lang>`, add `locale: "cs-CZ"`.
+
+To change a line, put it in your site's `i18n/en.yaml` (or `cs.yaml`); it wins
+over the theme's. For another language, copy the theme's `i18n/en.yaml` to your
+site's `i18n/<lang>.yaml` and translate it, or Hugo leaves the theme's text empty.
 
 ## Posts
 
@@ -114,8 +130,9 @@ Preview locally with `hugo server` (add `-D` to include drafts).
 - [x] **SEO meta** — description, Open Graph / Twitter cards, canonical URL, favicon
 - [ ] **Structured data** — JSON-LD `Person` (home) and `BlogPosting` (posts); schema.org meta tags are in
 - [x] **RSS autodiscovery** — the posts feed is linked from every page
-- [x] **`lang` from config** — `locale` in the site config
-- [ ] **i18n** — UI strings into `i18n/`, localised dates, `hreflang`
+- [x] **`lang` from config** — `defaultContentLanguage` in the site config
+- [x] **i18n** — English and Czech text and dates, one language per site
+- [ ] **Multilingual sites** — several languages in one site, a switcher, `hreflang`
 - [ ] **Accessibility** — a11y pass (skip link and focus states are done)
 - [x] **`section.html`** — `/posts/` index
 - [ ] **Post extras** — table of contents, pagination

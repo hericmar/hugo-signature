@@ -3,16 +3,16 @@
     <article>
         <hgroup>
             <h1>{{ .Title }}</h1>
-            {{ with .Date }}<p><time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2 Jan 2006" }}</time></p>{{ end }}
+            {{ with .Date }}<p><time datetime="{{ .Format "2006-01-02" }}">{{ time.Format (T "dateFull") . }}</time></p>{{ end }}
         </hgroup>
         {{ .Content }}
     </article>
 
     {{- /* Hugo's PrevInSection is the older post, NextInSection the newer one */}}
     {{ if or .PrevInSection .NextInSection }}
-    <nav class="post-nav" aria-label="Posts">
-        {{ with .PrevInSection }}<a href="{{ .RelPermalink }}" rel="prev"><small>‹ Previous</small><span>{{ .Title }}</span></a>{{ end }}
-        {{ with .NextInSection }}<a href="{{ .RelPermalink }}" rel="next"><small>Next ›</small><span>{{ .Title }}</span></a>{{ end }}
+    <nav class="post-nav" aria-label="{{ T "posts" }}">
+        {{ with .PrevInSection }}<a href="{{ .RelPermalink }}" rel="prev"><small>{{ T "previous" }}</small><span>{{ .Title }}</span></a>{{ end }}
+        {{ with .NextInSection }}<a href="{{ .RelPermalink }}" rel="next"><small>{{ T "next" }}</small><span>{{ .Title }}</span></a>{{ end }}
     </nav>
     {{ end }}
 </main>

@@ -1,0 +1,10 @@
+{{- /*
+  The page's title. A page linked from a main-menu entry whose identifier is in the
+  translations (posts, projects, about) is titled like that entry, in the site language,
+  so the header and the page agree; any other page keeps its own title.
+*/ -}}
+{{- $title := .Title }}
+{{- range site.Menus.main }}
+  {{- if and .Identifier ($.IsMenuCurrent "main" .) }}{{ with T .Identifier }}{{ $title = . }}{{ end }}{{ end }}
+{{- end }}
+{{- return $title }}

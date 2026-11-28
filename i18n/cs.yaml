@@ -1,0 +1,25 @@
+# The theme's own text. A site overrides any line with its own i18n/cs.yaml.
+
+# Menu entries with these identifiers (menus.main in the site config);
+# projects and posts are also the home page headings
+about: "O mně"
+projects: "Projekty"
+moreProjects: "Další projekty ›"
+posts: "Příspěvky"
+morePosts: "Další příspěvky ›"
+elsewhere: "Odkazy"
+previous: "‹ Předchozí"
+next: "Další ›"
+notFoundCode: "Chyba 404"
+notFoundTitle: "Stránka nenalezena"
+notFoundText: "Stránka, kterou hledáte, neexistuje. Možná byla přesunuta, nebo je v adrese překlep."
+skipToContent: "Přejít na obsah"
+mainMenu: "Hlavní menu"
+builtWith: "Vytvořeno pomocí {{ .hugo }} a {{ .signature }}"
+
+# Dates, as Go layouts (2 = day, 1 or Jan or January = month, 2006 = year).
+# Hugo prints Czech months in the genitive, right with a day ("12. května") but not
+# with only a year ("května 2026"), so month and year stay numeric.
+dateMonthYear: "1/2006"          # home page list: 5/2026
+dateDayMonth: "2. 1."            # archive, under each year: 12. 5.
+dateFull: "2. January 2006"      # under a post's title: 12. května 2026
