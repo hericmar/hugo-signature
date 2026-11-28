@@ -29,6 +29,7 @@ params:
       years: "2025 – now"  # optional, shown on the Projects page
   maxProjects: 8  # projects on the home page when there is a Projects page (default 8)
   maxPosts: 8     # posts on the home page (default 8)
+  rss: true       # link the posts feed: for feed readers, and RSS in Elsewhere (default true)
   elsewhere:
     - title: "github.com/you"
       url: "https://github.com/you"
@@ -93,13 +94,18 @@ don't mix with footnote numbers:
 Some remark.{{</* sidenote */>}}A short aside, *Markdown* works here.{{</* /sidenote */>}} More text.
 ```
 
+Hugo writes the posts to an RSS feed, `/posts/index.xml`. The theme links it
+from every page, so feed readers find it from the site address, and ends Elsewhere on
+the home page with an RSS link, so that section shows even with no other links.
+Set `rss: false` to leave both links out.
+
 Preview locally with `hugo server` (add `-D` to include drafts).
 
 ## Roadmap
 
 - [ ] **SEO meta** — description, Open Graph / Twitter cards, canonical URL
 - [ ] **Structured data** — JSON-LD `Person` (home) and `BlogPosting` (posts)
-- [ ] **RSS autodiscovery** — link the `index.xml` Hugo already generates
+- [x] **RSS autodiscovery** — the posts feed is linked from every page
 - [ ] **`lang` from config** — currently hardcoded `en`
 - [ ] **i18n** — UI strings into `i18n/`, localised dates, `hreflang`
 - [ ] **Accessibility** — a11y pass (skip link and focus states are done)

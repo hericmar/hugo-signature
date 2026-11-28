@@ -48,6 +48,7 @@ params:
 
   maxProjects: 8  # on the home page
   maxPosts: 8
+  rss: true  # link the posts feed
 
   elsewhere:
     - title: "github.com/github"

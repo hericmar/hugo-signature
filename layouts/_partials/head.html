@@ -1,6 +1,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{ if not .IsHome }}{{ .Title }} – {{ end }}{{ site.Title }}</title>
+{{- /* The posts feed, so feed readers find it from any page (off with params.rss: false);
+       the home feed would also list About and Projects */}}
+{{ if ne site.Params.rss false }}{{ with site.GetPage "/posts" }}{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">{{ end }}{{ end }}{{ end }}
 
 <style>
     {{- $stylesheet := resources.Get "style.css" | minify -}}

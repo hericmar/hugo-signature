@@ -37,11 +37,14 @@
     </section>
     {{ end }}
 
-    {{ with site.Params.elsewhere }}
+    {{- /* The posts feed ends the list (off with params.rss: false), so Elsewhere shows even with no links of its own */}}
+    {{- $feed := false }}{{ if ne site.Params.rss false }}{{ with site.GetPage "/posts" }}{{ $feed = .OutputFormats.Get "rss" }}{{ end }}{{ end }}
+    {{ if or site.Params.elsewhere $feed }}
     <section>
         <h2>Elsewhere</h2>
         <p class="links">
-            {{- range . }}<a href="{{ .url }}">{{ .title }}</a>{{ end -}}
+            {{- range site.Params.elsewhere }}<a href="{{ .url }}">{{ .title }}</a>{{ end -}}
+            {{- with $feed }}<a href="{{ .RelPermalink }}">RSS</a>{{ end -}}
         </p>
     </section>
     {{ end }}
