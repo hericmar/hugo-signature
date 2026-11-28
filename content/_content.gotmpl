@@ -1,0 +1,5 @@
+{{- /* The Projects page, /projects/, when params.projects lists any. A site's own
+       content/projects/_index.md (or content/projects.md) takes its place. */}}
+{{- if site.Params.projects }}
+  {{- .AddPage (dict "kind" "section" "path" "projects" "title" (T "projects")) }}
+{{- end }}

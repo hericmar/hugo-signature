@@ -35,7 +35,7 @@ params:
   projects:
     - title: "Waypoint"
       description: "self-hosted deploy pipeline for small teams"
-      url: "https://example.com/waypoint"
+      url: "https://example.com/waypoint"  # absolute: opens in a new tab
       years: "2025 – now"
     - title: "ledger.diff"
       description: "review schema migrations before they run"
@@ -43,11 +43,10 @@ params:
       years: "2024 – now"
     - title: "shelf"
       description: "local-first notes with plain-text sync"
-      url: "https://example.com/shelf"
+      url: "shelf"  # relative: its page, content/projects/shelf.md
       years: "2023"
-    - title: "tram-times"
+    - title: "tram-times"  # no url: the name is plain text
       description: "live Prague tram departures in the terminal"
-      url: "https://example.com/tram-times"
       years: "2022"
 
   maxProjects: 8  # on the home page

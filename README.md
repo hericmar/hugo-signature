@@ -26,9 +26,9 @@ params:
   projects:
     - title: Example App
       description: manages your examples  # shown after the name, starting lowercase
-      url: "https://example.com"
+      url: "https://example.com"  # optional, see Projects below
       years: "2025 – now"  # optional, shown on the Projects page
-  maxProjects: 8  # projects on the home page when there is a Projects page (default 8)
+  maxProjects: 8  # projects on the home page; the Projects page lists all (default 8)
   maxPosts: 8     # posts on the home page (default 8)
   rss: true       # link the posts feed: for feed readers, and RSS in Elsewhere (default true)
   elsewhere:
@@ -62,9 +62,29 @@ markup:
     noClasses: false  # for syntax colours, add assets/syntax.css (hugo gen chromastyles)
 ```
 
-`content/about.md` is a plain page. For a Projects page, create
-`content/projects.md` containing `{{</* projects */>}}`; the home page then
-shows the first `maxProjects` and links to it.
+`content/about.md` is a plain page.
+
+## Projects
+
+A project's `url` decides where its name leads:
+
+- an absolute URL (`https://…`) opens in a new tab;
+- a relative one is the name of the project's own page: `url: "shelf"` links to
+  `content/projects/shelf.md`, which shows its title, `description` and text (the
+  build fails if the page is missing);
+- with no `url`, the name is plain text.
+
+The theme makes the Projects page, `/projects/`, listing every project; the home
+page shows the first `maxProjects` and links to it. For a few lines above the
+list, add `content/projects/_index.md`:
+
+```markdown
+---
+title: "Projects"
+---
+
+Things I build in my spare time.
+```
 
 ## Language
 

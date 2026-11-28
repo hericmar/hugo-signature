@@ -1,0 +1,15 @@
+{{- /* The Projects page: the site's text from content/projects/_index.md, if any, then every project */}}
+{{ define "main" }}
+<main id="content">
+    <h1>{{ partial "title.html" . }}</h1>
+    {{ with .Content }}<div class="intro">{{ . }}</div>{{ end }}
+    <ul class="list projects">
+    {{- range site.Params.projects }}
+        <li>
+            {{ partial "project-name.html" . }}
+            {{ with .description }}<span class="desc">{{ . }}</span>{{ end }}{{ with .years }}<small>{{ . }}</small>{{ end }}
+        </li>
+    {{- end }}
+    </ul>
+</main>
+{{ end }}

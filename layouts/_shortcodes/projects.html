@@ -1,9 +1,0 @@
-{{- /* The projects from site params, for a Projects page: {{< projects >}} */ -}}
-<ul class="list projects">
-{{- range site.Params.projects }}
-    <li>
-        <a href="{{ .url }}">{{ .title }}</a>
-        {{ with .description }}<span class="desc">{{ . }}</span>{{ end }}{{ with .years }}<small>{{ . }}</small>{{ end }}
-    </li>
-{{- end }}
-</ul>

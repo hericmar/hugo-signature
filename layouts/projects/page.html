@@ -1,0 +1,8 @@
+{{- /* A project's own page, content/projects/<name>.md, linked from the list by url: <name> */}}
+{{ define "main" }}
+<main id="content">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="intro">{{ . }}</p>{{ end }}
+    {{ .Content }}
+</main>
+{{ end }}

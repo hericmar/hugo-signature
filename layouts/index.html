@@ -12,7 +12,7 @@
         <ul class="list projects">
         {{ range $projects }}
             <li>
-                <a href="{{ .url }}">{{ .title }}</a>
+                {{ partial "project-name.html" . }}
                 {{ with .description }}<span class="desc">{{ . }}</span>{{ end }}
             </li>
         {{ end }}
