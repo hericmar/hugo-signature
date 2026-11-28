@@ -1,5 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{{- /* The theme picked with the footer's switch (light or dark; none follows the system), before the page paints */}}
+<script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.classList.add(t) } catch (e) {}</script>
 {{- /* Hugo titles the 404 page itself, in English */}}
 <title>{{ if eq .Kind "404" }}{{ T "notFoundTitle" }} – {{ else if not .IsHome }}{{ partial "title.html" . }} – {{ end }}{{ site.Title }}</title>
 {{- /* The same text as Hugo's og:description: front matter description, else the summary, else the site's */}}

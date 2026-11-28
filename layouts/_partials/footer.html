@@ -1,6 +1,37 @@
 <footer>
     <div>
         <span>© {{ now.Year }} {{ site.Title }}</span>
-        <small>{{ T "builtWith" (dict "hugo" `<a href="https://gohugo.io/" target="_blank" aria-describedby="new-tab">Hugo</a>` "signature" `<a href="https://github.com/hericmar/hugo-signature" target="_blank" aria-describedby="new-tab">Signature</a>`) | safeHTML }}</small>
+        <small>{{ T "builtWith" (dict "hugo" `<a href="https://gohugo.io/" target="_blank" aria-describedby="new-tab">Hugo</a>` "signature" `<a href="https://github.com/hericmar/hugo-signature" target="_blank" aria-describedby="new-tab">Signature</a>`) | safeHTML }}
+            {{- /* Shows the current theme; a click moves to the next: Light, Dark, Auto (the system's) */ -}}
+            <button class="theme" type="button" hidden data-light="{{ T "themeLight" }}" data-dark="{{ T "themeDark" }}" data-auto="{{ T "themeAuto" }}" data-label="{{ T "themeLabel" (dict "current" "{current}" "next" "{next}") }}"></button></small>
     </div>
 </footer>
+<script>
+(function () {
+    var button = document.querySelector(".theme"), html = document.documentElement;
+    var order = ["light", "dark", "auto"], theme;
+    try { theme = localStorage.getItem("theme") } catch (e) {}
+    if (order.indexOf(theme) < 0) theme = "auto";
+    function next() { return order[(order.indexOf(theme) + 1) % order.length] }
+    function show() {
+        var label = button.dataset.label.replace("{current}", button.dataset[theme]).replace("{next}", button.dataset[next()]);
+        button.textContent = button.dataset[theme];
+        button.setAttribute("aria-label", label);
+        button.title = label;
+    }
+    function change() {
+        html.classList.remove(theme);
+        theme = next();
+        html.classList.add(theme);
+        try { localStorage.setItem("theme", theme) } catch (e) {}
+        show();
+    }
+    // A short cross-fade where the browser can, unless the visitor asks for less motion
+    button.onclick = function () {
+        if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(change);
+        else change();
+    };
+    show();
+    button.hidden = false;
+})();
+</script>

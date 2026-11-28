@@ -90,6 +90,18 @@ title: "Projects"
 Things I build in my spare time.
 ```
 
+## Dark mode
+
+The theme comes in light and dark and follows the visitor's system setting. The
+switch at the end of the footer shows the current theme (Light, Dark or Auto) and
+moves to the next on a click, with a short fade (none for visitors who ask for
+reduced motion); the browser remembers the choice. Without
+JavaScript the switch is hidden and the system setting applies.
+
+The colours are six tokens at the top of `assets/style.css`, each with its light
+and dark value (`light-dark()`, in browsers since 2024). Syntax colours from
+`hugo gen chromastyles` are for one background only, so check them in both themes.
+
 ## Language
 
 The theme's own text comes in English and Czech. Pick one with
@@ -158,4 +170,4 @@ Preview locally with `hugo server` (add `-D` to include drafts).
 - [x] **i18n** — English and Czech text and dates, one language per site
 - [x] **Accessibility** — skip link, focus states, long URLs wrap, new-tab links and footnote back-links named for screen readers (not yet tried with a real screen reader)
 - [x] **`section.html`** — `/posts/` index
-- [ ] **Dark mode** — a second `:root` under `prefers-color-scheme`
+- [x] **Dark mode** — follows the system, with a Light / Dark / Auto switch in the footer

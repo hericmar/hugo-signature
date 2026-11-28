@@ -1,13 +1,24 @@
 /* Black and white, one 720px column, Inter on a 28px line.
    Blocks sit 28, 56 or 84px apart; headings have 14px below them. */
 
+/* Every colour is one of these tokens, with its light and dark value. The page
+   follows the system's setting; the footer's switch puts .light or .dark on <html>. */
 :root {
-    --background:       #ffffff;
-    --foreground:       #0b0b0d; /* text, links, rules */
-    --muted-foreground: #52525a; /* dates, captions, footer */
-    --muted:            #f4f4f5; /* code background */
-    --border:           #e4e4e7; /* table rows, the rule over footnotes */
-    --underline:        #a1a1aa; /* links in text */
+    color-scheme: light dark;
+    --background:       light-dark(#ffffff, #141517);
+    --foreground:       light-dark(#0b0b0d, #ededef); /* text, links, rules */
+    --muted-foreground: light-dark(#52525a, #8e9097); /* dates, captions, footer */
+    --muted:            light-dark(#f4f4f5, #1f2023); /* code background */
+    --border:           light-dark(#e4e4e7, #28292d); /* table rows, the rule over footnotes */
+    --underline:        light-dark(#a1a1aa, #68696f); /* links in text */
+}
+
+:root.light {
+    color-scheme: light;
+}
+
+:root.dark {
+    color-scheme: dark;
 }
 
 /* ---- Elements ---- */
@@ -80,7 +91,7 @@ li::marker {
 
 blockquote {
     padding-left: 22px;
-    border-left: 2px solid;
+    border-left: 2px solid var(--foreground);
 }
 
 blockquote p {
@@ -115,7 +126,7 @@ a:hover {
 }
 
 /* Keyboard focus only, not on click */
-a:focus-visible {
+:is(a, button):focus-visible {
     outline: 2px solid var(--foreground);
     outline-offset: 2px;
     border-radius: 1px;
@@ -128,7 +139,7 @@ main > :not(section, nav, .list) a:not(.footnote-ref, .footnote-backref) {
 }
 
 main > :not(section, nav, .list) a:hover {
-    text-decoration-color: currentColor;
+    text-decoration-color: var(--foreground);
 }
 
 figcaption, small, time, .footnotes, hgroup p {
@@ -319,7 +330,7 @@ figcaption > * {
 section, main > h2 {
     margin-top: 56px;
     padding-top: 13px;
-    border-top: 1px solid;
+    border-top: 1px solid var(--foreground);
 }
 
 section {
@@ -411,7 +422,7 @@ hgroup > * {
     column-gap: 24px;
     margin-top: 56px;
     padding-top: 13px;
-    border-top: 1px solid;
+    border-top: 1px solid var(--foreground);
 }
 
 .post-nav a {
@@ -484,6 +495,23 @@ footer > div {
 
 footer small {
     font-size: inherit;
+}
+
+/* The theme switch after the credit: one word, the current theme */
+.theme {
+    margin-left: 16px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.24em;
+    cursor: pointer;
+}
+
+.theme:hover {
+    text-decoration-line: underline;
 }
 
 

@@ -18,6 +18,10 @@ mainMenu: "Hlavní menu"
 builtWith: "Vytvořeno pomocí {{ .hugo }} a {{ .signature }}"
 newTab: "Otevře se v novém panelu"  # read out after links to other sites
 backToText: "Zpět do textu"            # the ↩ link after a footnote
+themeLight: "Světlý"  # the footer's theme switch
+themeDark: "Tmavý"
+themeAuto: "Auto"     # follows the system
+themeLabel: "Vzhled: {{ .current }}. Přepnout na {{ .next }}"
 
 # Dates, as Go layouts (2 = day, 1 or Jan or January = month, 2006 = year).
 # Hugo prints Czech months in the genitive, right with a day ("12. května") but not

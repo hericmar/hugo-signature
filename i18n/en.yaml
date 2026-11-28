@@ -18,6 +18,10 @@ mainMenu: "Main"
 builtWith: "Built with {{ .hugo }} and {{ .signature }}"
 newTab: "Opens in a new tab"  # read out after links to other sites
 backToText: "Back to text"   # the ↩ link after a footnote
+themeLight: "Light"  # the footer's theme switch
+themeDark: "Dark"
+themeAuto: "Auto"   # follows the system
+themeLabel: "Theme: {{ .current }}. Switch to {{ .next }}"
 
 # Dates, as Go layouts (2 = day, 1 or Jan or January = month, 2006 = year).
 # Month names come out in the site's language.
