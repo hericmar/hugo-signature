@@ -30,7 +30,7 @@ menus:
 
 params:
   subtitle: "Software Engineer"
-  description: "I build backend systems and write about them. Based in Berlin, working mostly on infrastructure."
+  description: "I build backend systems and write about them. Based in Prague, working mostly on infrastructure."
 
   projects:
     - title: "Waypoint"

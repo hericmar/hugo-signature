@@ -91,7 +91,7 @@ li::marker {
 
 blockquote {
     padding-left: 22px;
-    border-left: 2px solid var(--foreground);
+    border-left: 2px solid var(--muted-foreground);
 }
 
 blockquote p {
@@ -161,7 +161,7 @@ sup {
 hr {
     margin: 56px 0;
     border: 0;
-    border-top: 1px solid var(--foreground);
+    border-top: 1px solid var(--underline);
 }
 
 .footnotes {
@@ -271,7 +271,7 @@ th:last-child, td:last-child {
 
 th {
     padding-top: 0;
-    border-bottom-color: var(--foreground);
+    border-bottom-color: var(--underline);
     font-size: 15px;
     font-weight: 600;
 }
@@ -330,7 +330,7 @@ figcaption > * {
 section, main > h2 {
     margin-top: 56px;
     padding-top: 13px;
-    border-top: 1px solid var(--foreground);
+    border-top: 1px solid var(--underline);
 }
 
 section {
@@ -422,7 +422,7 @@ hgroup > * {
     column-gap: 24px;
     margin-top: 56px;
     padding-top: 13px;
-    border-top: 1px solid var(--foreground);
+    border-top: 1px solid var(--underline);
 }
 
 .post-nav a {
@@ -490,7 +490,7 @@ footer > div {
     align-items: baseline;
     gap: 4px 24px;
     padding-top: 13px;
-    border-top: 1px solid var(--foreground);
+    border-top: 1px solid var(--underline);
 }
 
 footer small {
