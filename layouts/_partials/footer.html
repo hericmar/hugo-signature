@@ -1,7 +1,7 @@
 <footer>
     <div>
         <span>© {{ now.Year }} {{ site.Title }}</span>
-        <small>{{ T "builtWith" (dict "hugo" `<a href="https://gohugo.io/" target="_blank" aria-describedby="new-tab">Hugo</a>` "signature" `<a href="https://github.com/hericmar/hugo-signature" target="_blank" aria-describedby="new-tab">Signature</a>`) | safeHTML }}
+        <small><span>{{ T "builtWith" (dict "hugo" `<a href="https://gohugo.io/" target="_blank" aria-describedby="new-tab">Hugo</a>` "signature" `<a href="https://github.com/hericmar/hugo-signature" target="_blank" aria-describedby="new-tab">Signature</a>`) | safeHTML }}</span>
             {{- /* Shows the current theme; a click moves to the next: Light, Dark, Auto (the system's) */ -}}
             <button class="theme" type="button" hidden data-light="{{ T "themeLight" }}" data-dark="{{ T "themeDark" }}" data-auto="{{ T "themeAuto" }}" data-label="{{ T "themeLabel" (dict "current" "{current}" "next" "{next}") }}"></button></small>
     </div>

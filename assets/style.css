@@ -412,7 +412,11 @@ hgroup > * {
 .links {
     display: flex;
     flex-wrap: wrap;
-    column-gap: 24px;
+    gap: 4px 24px;
+}
+
+.links a, footer a {
+    white-space: nowrap;
 }
 
 /* Older post on the left, newer on the right; each whole block is a link */
@@ -493,13 +497,16 @@ footer > div {
     border-top: 1px solid var(--underline);
 }
 
+/* The credit, then 16px on, the theme switch: one word, the current theme */
 footer small {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 16px;
     font-size: inherit;
 }
 
-/* The theme switch after the credit: one word, the current theme */
 .theme {
-    margin-left: 16px;
     padding: 0;
     border: 0;
     background: none;
@@ -539,6 +546,34 @@ footer small {
     footer {
         padding-top: 56px;
         line-height: 20px;
+    }
+
+    /* Copyright and theme switch on one line, the credit below */
+    footer > div {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 4px 16px;
+    }
+
+    footer small {
+        display: contents;
+    }
+
+    .theme {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    footer small > span {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    /* Elsewhere: one link under another */
+    .links {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
     }
 
     .list > li + li {
